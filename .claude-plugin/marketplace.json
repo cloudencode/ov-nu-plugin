@@ -1,0 +1,17 @@
+{
+  "name": "ov-nu-nl",
+  "owner": {
+    "name": "Cloud & Code Consulting"
+  },
+  "metadata": {
+    "description": "Live Dutch public transport data from ov-nu.nl for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "ov-nu",
+      "source": "./",
+      "description": "Live Dutch public transport: departures with real-time delays, trip progress and live vehicle positions. Not a journey planner.",
+      "category": "travel"
+    }
+  ]
+}

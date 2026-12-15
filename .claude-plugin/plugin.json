@@ -1,0 +1,14 @@
+{
+  "name": "ov-nu",
+  "version": "0.1.0",
+  "description": "Live Dutch public transport from ov-nu.nl: departures with real-time delays, trip progress and live vehicle positions for buses, trams, metros, trains and ferries across the Netherlands. Not a journey planner.",
+  "author": {
+    "name": "Cloud & Code Consulting",
+    "url": "https://ov-nu.nl"
+  },
+  "homepage": "https://ov-nu.nl/mcp",
+  "repository": "https://github.com/cloudencode/ov-nu-plugin",
+  "privacyPolicyUrl": "https://ov-nu.nl/privacy",
+  "license": "MIT",
+  "keywords": ["public-transport", "openbaar-vervoer", "ov", "netherlands", "nederland", "realtime", "departures", "vertrektijden", "mcp"]
+}
