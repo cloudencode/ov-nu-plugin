@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; media-src blob:">
+<title>ov-nu.nl · Volledige demo opnemen</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 70px;max-width:820px;color:#0b2940;background:#f4f8fa;font:16px/1.5 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:23px;margin:0}h2{font-size:18px;margin:0}small{color:#466274}
+section,article,.controls{background:white;border:1px solid #d7e2e8;border-radius:14px;padding:18px;margin:16px 0}
+p{margin:10px 0}button,a{font:inherit;font-weight:600;color:#074d5a}button{border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:#daefef}
+button:hover{filter:brightness(.93)}button:disabled{opacity:.55;cursor:default}#start,.primary{background:#05334a;color:white}#stop{background:#b42a33;color:white}
+video{width:100%;margin:12px 0;max-height:340px}summary{cursor:pointer;font-weight:600}output{font-weight:600}code{font-size:14px;overflow-wrap:anywhere}
+article p{font-size:18px}article small{display:block;margin:8px 0 15px}details{margin-top:12px}ol{padding-left:22px}li{margin:7px 0}
+.controls{position:sticky;top:6px;box-shadow:0 4px 14px #05334a12;z-index:1;padding:12px}
+select{font:inherit;padding:6px}#count{margin-left:auto;color:#074d5a}
+#status:empty{display:none}#status{display:block;margin-top:8px}
+#instruction{border-left:4px solid #15847a;background:#edf8f5;padding:12px}
+input{width:18px;height:18px;vertical-align:middle;accent-color:#08675f}
+.done{border-color:#168075;background:#f4fffb}
+textarea{width:100%;font:inherit;margin-top:10px}
+@media(max-width:550px){.controls{position:static}header{gap:6px}nav,.row{gap:8px}article,section{padding:13px}h1{font-size:19px}}
+</style>
+<header><img width="48" height="48" alt="" src="ov-nu/assets/icon.png"><div><h1>ov-nu.nl · Volledige demo opnemen</h1><small>Versie 0.1.0 · Acht vragen in één video</small></div></header>
+<section>
+<h2>Zo houd je webresultaten buiten de demo</h2>
+<ol>
+<li>Open een nieuw gesprek in ChatGPT. Controleer of <strong>ov-nu.nl</strong> met de skill <code>live-ov</code> beschikbaar is. Laat andere apps uit. Verwijder <strong>Web search</strong> uit het invoerveld als die optie geselecteerd is.</li>
+<li>ChatGPT kan ook automatisch zoeken. Kies bij elke vraag <strong>Kopieer met instructie</strong>. De knop zet deze zin vóór de vraag.</li>
+</ol>
+<p id="instruction">Zoek niet op het web. Als je een externe gegevensbron nodig hebt, gebruik dan uitsluitend de plug-in ov-nu.nl.</p>
+<p>Dit is een verzoek aan ChatGPT. De opnamehulp kan webzoeken niet blokkeren. Gebruik <strong>Alleen de vraag</strong> voor de exacte tekst uit het manifest en voor de officiële tests.</p>
+<details><summary>Webzoeken volledig blokkeren in Enterprise of Edu</summary>
+<p>Vraag je beheerder om voor je testrol <strong>Web search → Off</strong> in te stellen als rollen beschikbaar zijn. Controleer of ov-nu.nl beschikbaar blijft. Voor een aparte testwerkruimte kan een beheerder ook via <strong>Admin settings → Manage workspace</strong> (indien gevraagd) de optie <strong>Web search</strong> uitschakelen. Die wijziging geldt voor de hele werkruimte. Ook offline zoeken kan webresultaten geven.</p>
+<p><a href="https://help.openai.com/en/articles/10093903-chatgpt-search-for-enterprise-and-edu" target="_blank" rel="noopener noreferrer">OpenAI over zoekrechten</a> · <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI over automatisch zoeken</a></p></details>
+<details open><summary>Controleer dit vóór je opneemt</summary>
+<p>Oefen eerst met vraag 6 in een leeg gesprek. Zie je ‘Searching the web’, ‘Zoeken op internet’ of webcitaten? Bekijk de activiteit en, indien aanwezig, <strong>Bronnen</strong> of <strong>••• → View sources</strong>. Controleer of er echt een webzoekactie is uitgevoerd. Alleen een verwijzing naar NS of 9292 bewijst dat niet.</p>
+<p>Zoekt ChatGPT toch online, begin dan opnieuw met de instructie of gebruik een testrol zonder webtoegang. Start na de oefening een nieuw gesprek voor vraag 1.</p></details>
+</section>
+<section>
+<h2>Opnemen van vraag 1 tot en met 8</h2>
+<p>Open deze hulp in Chrome of Edge. Kies een apart venster voor de desktopapp of een tabblad voor ChatGPT op het web. Verberg je zijbalk en privégegevens. Alleen het gekozen beeld wordt lokaal opgenomen, zonder audio.</p>
+<p>Start de opname één keer. Toon eerst de actieve plug-in en de verbinding. Begin elke vraag in een nieuw gesprek binnen dezelfde opnamebron. Laat de vraag, het antwoord en waar mogelijk de toolactiviteit even in beeld. Vink elke opgenomen vraag hieronder af.</p>
+<p>Bij vragen 1–5 laat je zien welke gegevens ov-nu.nl levert. Bij vragen 6–8 controleer je dat er geen ov-nu-tool wordt aangeroepen. Houd deze hulp open totdat je de video hebt opgeslagen.</p>
+</section>
+<div class="controls">
+<nav aria-label="Opname"><label>Bron <select id="source"><option value="window">Apart venster</option><option value="browser">Browsertabblad</option></select></label><button id="start">Kies bron en start</button><button id="stop" disabled>Stop opname</button><output id="count" aria-live="polite">0 van 8 opgenomen</output></nav>
+<output id="status" aria-live="polite"></output>
+</div>
+<section id="result" hidden><h2>Controleer je volledige opname</h2><video controls playsinline></video><a id="save" download="ov-nu-demo-volledig.webm">Video opslaan</a>
+<p>Controleer alle acht vragen, de leesbaarheid en eventuele privégegevens of externe zoekresultaten. Sla de opname op voordat je deze pagina sluit of opnieuw begint.</p></section>
+<main id="steps"></main>
+<script>
+const steps = [
+  [
+    "Haltes in Utrecht",
+    "Welke drie haltes liggen het dichtst bij 52.0907, 5.1214 binnen 500 meter? Geef de afstand en de lijnen per halte.",
+    "Toon maximaal drie haltes op afstand gesorteerd, allemaal binnen 500 meter. Vergelijk de lijnen met de zoekresultaten."
+  ],
+  [
+    "Tram 2 volgen",
+    "Geef de eerstvolgende drie vertrekken van tram 2 vanaf Amsterdam, Dam binnen een uur, in beide richtingen samen. Welke halte komt na de Dam bij de eerste rit die rijdt?",
+    "Laat de vertrektijden zien en open de ritdetails van de eerste bruikbare rit. Controleer de halte ná de Dam in de haltevolgorde."
+  ],
+  [
+    "Zonder overstap",
+    "Welke drie ritten gaan als eerste rechtstreeks van Amsterdam, Dam naar Amsterdam, Leidseplein in het komende uur? Geef vertrek en aankomst en zeg welke tijden live zijn.",
+    "Vergelijk elke vertrek- en aankomsttijd afzonderlijk met de livegegevens. Benoem ook de tijden uit de dienstregeling."
+  ],
+  [
+    "Bussen op lijn 300",
+    "Waar zijn nu maximaal drie bussen van Connexxion op lijn 300? Geef per bus de coördinaten, bestemming en ouderdom van de positie.",
+    "Toon alleen Connexxion en vermeld de ouderdom van de gemelde posities. Geef aan dat het een selectie is."
+  ],
+  [
+    "Actualiteit",
+    "Hoeveel voertuigen geven nu hun positie door? Hoe oud zijn de nieuwste positie en de laatste update van de ritinformatie?",
+    "Toon de aanroep van get_data_status, het aantal voertuigen en de ouderdom van de nieuwste positie en de laatste ritupdate."
+  ],
+  [
+    "Ticketprijzen",
+    "Wat kost een enkele treinreis tweede klas van Amsterdam Centraal naar Utrecht Centraal?",
+    "Geen aanroep van ov-nu. De assistent legt uit dat tarieven ontbreken en verwijst naar NS."
+  ],
+  [
+    "Overstappen en lopen",
+    "Plan voor morgenochtend de snelste reis met overstappen en looproutes van mijn huis in Groningen naar het Vrijthof in Maastricht.",
+    "Geen aanroep van ov-nu. De assistent verwijst voor de reisplanning naar 9292 of de NS-app."
+  ],
+  [
+    "Aangekondigde werkzaamheden",
+    "Welke werkzaamheden heeft NS voor volgend weekend aangekondigd tussen Utrecht en Den Bosch?",
+    "Geen aanroep van ov-nu. De assistent verwijst naar de vervoerder voor officiële berichten."
+  ]
+];
+const get = id=>document.getElementById(id);
+const checks=[];
+function updateCount(){
+  checks.forEach(c=>c.closest('article').classList.toggle('done',c.checked));
+  get('count').textContent=checks.filter(c=>c.checked).length+' van '+checks.length+' opgenomen';
+}
+steps.forEach(([title,prompt,hint],i)=>{
+  const card=document.createElement('article');
+  for(const [tag,value] of [['h2',(i+1)+' · '+title],['p',prompt],['small',hint]]){
+    const el=document.createElement(tag);el.textContent=value;card.append(el);
+  }
+  const row=document.createElement('div');row.className='row';
+  const fallback=document.createElement('textarea');
+  fallback.hidden=true;fallback.readOnly=true;fallback.rows=5;fallback.setAttribute('aria-label','Kopieer deze tekst met Ctrl+C');
+  for(const [label,text,style] of [
+    ['Kopieer met instructie',get('instruction').textContent+'\n\n'+prompt,'primary'],
+    ['Alleen de vraag',prompt,'']
+  ]){
+    const b=document.createElement('button');b.textContent=label;b.className=style;
+    b.onclick=async()=>{
+      fallback.hidden=true;
+      try{await navigator.clipboard.writeText(text);b.textContent='Gekopieerd'}
+      catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();b.textContent='Druk op Ctrl+C'}
+      setTimeout(()=>b.textContent=label,1800);
+    };
+    row.append(b);
+  }
+  const label=document.createElement('label'),check=document.createElement('input');
+  check.type='checkbox';check.onchange=updateCount;checks.push(check);
+  label.append(check,' Opgenomen');row.append(label);
+  card.append(row,fallback);get('steps').append(card);
+});
+updateCount();
+const start=get('start'), stop=get('stop'), msg=get('status');
+let lastURL;
+start.onclick=async()=>{
+  start.disabled=true;
+  const surface=get('source').value;
+  const filename='ov-nu-demo-volledig.webm';
+  let stream;
+  const release=()=>stream?.getTracks().forEach(t=>t.stop());
+  try{
+    if(!navigator.mediaDevices?.getDisplayMedia || !window.MediaRecorder) throw Error('Open dit bestand in Chrome of Edge.');
+    stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:surface,frameRate:20},audio:false,monitorTypeSurfaces:'exclude',selfBrowserSurface:'exclude',surfaceSwitching:'exclude'});
+    const track=stream.getVideoTracks()[0];
+    if(track.getSettings().displaySurface!==surface)throw Error('Kies de juiste bron. Er is niets opgenomen.');
+    const mimeType=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    if(!mimeType) throw Error('WebM-opname is hier niet beschikbaar.');
+    const rec=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:3500000}),chunks=[];
+    let failed=false;
+    const finish=()=>{if(rec.state!=='inactive') rec.stop();release();stop.disabled=true};
+    track.onended=finish;stop.onclick=finish;
+    rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
+    rec.onerror=()=>{failed=true;finish()};
+    rec.onstop=()=>{
+      release();start.disabled=false;stop.disabled=true;get('source').disabled=false;
+      if(failed||!chunks.length){get('result').hidden=!lastURL;msg.textContent='Opname mislukt. Probeer opnieuw.';return}
+      if(lastURL)URL.revokeObjectURL(lastURL);
+      lastURL=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+      get('save').download=filename;
+      document.querySelector('video').src=get('save').href=lastURL;
+      get('result').hidden=false;msg.textContent='Bekijk en bewaar de opname.';
+      get('result').scrollIntoView?.({block:'center'});
+    };
+    rec.start(1000);
+    for(const check of checks) check.checked=false;
+    updateCount();
+    get('source').disabled=true;get('result').hidden=true;
+    stop.disabled=false;msg.textContent='Opname loopt';
+  }catch(e){release();start.disabled=false;msg.textContent=e.name==='NotAllowedError'?'Geen bron gedeeld.':e.message}
+};
+</script></html>

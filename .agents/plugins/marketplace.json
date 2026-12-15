@@ -1,0 +1,20 @@
+{
+  "name": "ov-nu-local",
+  "interface": {
+    "displayName": "ov-nu.nl · lokaal"
+  },
+  "plugins": [
+    {
+      "name": "ov-nu",
+      "source": {
+        "source": "local",
+        "path": "./openai/ov-nu"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Travel"
+    }
+  ]
+}

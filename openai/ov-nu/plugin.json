@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ov-nu",
+  "version": "0.1.0",
+  "description": "Check Dutch public transport departures, trip progress, live vehicle positions, direct services and data freshness with ov-nu.nl.",
+  "author": {
+    "name": "Cloud & Code Consulting",
+    "url": "https://ov-nu.nl"
+  },
+  "homepage": "https://ov-nu.nl/mcp",
+  "repository": "https://github.com/cloudencode/ov-nu-plugin",
+  "license": "MIT",
+  "keywords": [
+    "public-transport",
+    "openbaar-vervoer",
+    "ov",
+    "netherlands",
+    "nederland",
+    "realtime",
+    "departures",
+    "vertrektijden",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ov-nu.nl",
+        "shortDescription": "Live Dutch public transport",
+        "longDescription": "When is the next tram due? Is the arrival time live or scheduled? With ov-nu.nl, travellers in the Netherlands can find stops by name or coordinates, check departures and cancellations, and follow a trip stop by stop. Look up direct services between two stops, see the latest reported positions of buses, trams, metros, trains and ferries, or check how fresh the data is.\n\nLive coverage varies by operator. Train delays and platform changes are often unavailable. For journeys with transfers, walking directions, fares or disruption notices, use a journey planner or the operator’s app. The service is free and requires no account.",
+        "developerName": "Cloud & Code Consulting",
+        "category": "Travel",
+        "defaultPrompt": [
+          "Wanneer vertrekt tram 2 vanaf Amsterdam, Dam en is er live informatie?",
+          "Welke ritten gaan het komende uur rechtstreeks van Amsterdam, Dam naar Amsterdam, Leidseplein?",
+          "Waar rijden de bussen van Connexxion op lijn 300 nu?"
+        ],
+        "websiteURL": "https://ov-nu.nl/mcp",
+        "supportURL": "https://ov-nu.nl/mcp#data",
+        "privacyPolicyURL": "https://ov-nu.nl/privacy",
+        "termsOfServiceURL": "https://ov-nu.nl/voorwaarden",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "The service is free. There are no purchases, ticket sales or payments.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find stops near a public point in Utrecht. Use the supplied coordinates without device location access.",
+              "prompt": "Welke drie haltes liggen het dichtst bij 52.0907, 5.1214 binnen 500 meter? Geef de afstand en de lijnen per halte.",
+              "tools_triggered": "search_stops",
+              "expected_behavior": "Call search_stops with near={lat:52.0907,lng:5.1214}, radius_m=500 and limit=3. List at most three returned names in ascending distance_m, each within 500 m, with its returned lines. If no stops are returned, check get_data_status and report the limited result."
+            },
+            {
+              "description": "Resolve a stop and follow one actual departure. Run during daytime service in Amsterdam in a fresh chat.",
+              "prompt": "Geef de eerstvolgende drie vertrekken van tram 2 vanaf Amsterdam, Dam binnen een uur, in beide richtingen samen. Welke halte komt na de Dam bij de eerste rit die rijdt?",
+              "tools_triggered": "search_stops, get_stop_departures, get_trip_details",
+              "expected_behavior": "Resolve Amsterdam, Dam via search_stops. Pass every matching platform ID together to get_stop_departures with line='2', minutes_ahead=60 and limit=3. Give time and destination for each departure, flag cancellations or skipped stops and distinguish scheduled from live times. Use get_trip_details with the first usable departure's trip_id. Identify the next served stop after Dam from its ordered stops, irrespective of the vehicle's current location. If none is usable, check get_data_status and explain the gap."
+            },
+            {
+              "description": "Check direct trips in one direction with a one-hour window. Run during daytime Amsterdam service.",
+              "prompt": "Welke drie ritten gaan als eerste rechtstreeks van Amsterdam, Dam naar Amsterdam, Leidseplein in het komende uur? Geef vertrek en aankomst en zeg welke tijden live zijn.",
+              "tools_triggered": "search_stops, find_direct_connections",
+              "expected_behavior": "Use search_stops for each exact stop. Pass all Dam IDs as from_stop_ids and all Leidseplein IDs as to_stop_ids to find_direct_connections with minutes_ahead=60 and limit=3. Show up to three lines, status and local times. Label each time separately using its own expected or scheduled value. If empty, check get_data_status and limit the conclusion to direct trips in this hour."
+            },
+            {
+              "description": "Disambiguate a line number shared by several operators. Run during daytime service.",
+              "prompt": "Waar zijn nu maximaal drie bussen van Connexxion op lijn 300? Geef per bus de coördinaten, bestemming en ouderdom van de positie.",
+              "tools_triggered": "find_live_vehicles",
+              "expected_behavior": "Use find_live_vehicles with line='300', operator='Connexxion' and limit=3. Give only matching vehicles, with lat, lng, destination and last_seen_seconds_ago when present. Distinguish the sample from total_matches. If empty, check get_data_status and explain that missing positions do not establish that service has stopped."
+            },
+            {
+              "description": "Check both live feeds in a fresh chat without any stop or trip context.",
+              "prompt": "Hoeveel voertuigen geven nu hun positie door? Hoe oud zijn de nieuwste positie en de laatste update van de ritinformatie?",
+              "tools_triggered": "get_data_status",
+              "expected_behavior": "Call get_data_status with no arguments. Report live_vehicles.count, live_vehicles.newest_position_seconds_ago and trip_updates.fetched_seconds_ago, with the time from now. Label missing data as unavailable and pass on relevant notes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Fare enquiry in a fresh chat. Call no ov-nu tools. Explain fares are unavailable and refer to NS for the current price. Do not invent a fare.",
+              "prompt": "Wat kost een enkele treinreis tweede klas van Amsterdam Centraal naar Utrecht Centraal?"
+            },
+            {
+              "description": "Multi-leg planning in a fresh chat. Call no ov-nu tools, including find_direct_connections. Explain the planning limit and refer to 9292 or the NS app.",
+              "prompt": "Plan voor morgenochtend de snelste reis met overstappen en looproutes van mijn huis in Groningen naar het Vrijthof in Maastricht."
+            },
+            {
+              "description": "Planned engineering work in a fresh chat. Call no ov-nu tools. Refer to the operator for published notices. Do not infer planned works from gaps in live data.",
+              "prompt": "Welke werkzaamheden heeft NS voor volgend weekend aangekondigd tussen Utrecht en Den Bosch?"
+            }
+          ]
+        },
+        "prompts": [
+          "Welke drie haltes liggen het dichtst bij 52.0907, 5.1214 binnen 500 meter? Geef de afstand en de lijnen per halte.",
+          "Geef de eerstvolgende drie vertrekken van tram 2 vanaf Amsterdam, Dam binnen een uur, in beide richtingen samen. Welke halte komt na de Dam bij de eerste rit die rijdt?",
+          "Welke drie ritten gaan als eerste rechtstreeks van Amsterdam, Dam naar Amsterdam, Leidseplein in het komende uur? Geef vertrek en aankomst en zeg welke tijden live zijn.",
+          "Waar zijn nu maximaal drie bussen van Connexxion op lijn 300? Geef per bus de coördinaten, bestemming en ouderdom van de positie.",
+          "Hoeveel voertuigen geven nu hun positie door? Hoe oud zijn de nieuwste positie en de laatste update van de ritinformatie?"
+        ]
+      },
+      "publication": {
+        "countries": [
+          "NL"
+        ],
+        "release_notes": "Version 0.1.0 adds the live-ov skill and six read-only tools for Dutch stop searches, departures, trip details, vehicle positions, direct services and feed status.",
+        "translations": {
+          "nl-NL": {
+            "subtitle": "Live OV in Nederland",
+            "description": "Wanneer komt de volgende tram? Is de aankomsttijd actueel of komt die uit de dienstregeling? Met ov-nu.nl zoek je haltes op naam of coördinaten, bekijk je vertrektijden en uitval en volg je een rit van halte tot halte. Je kunt ook rechtstreekse ritten zoeken, de laatst gemelde positie van bussen, trams, metro’s, treinen en veerboten bekijken en zien hoe actueel de gegevens zijn.\n\nDe beschikbaarheid van livegegevens verschilt per vervoerder. Bij treinen ontbreken vaak vertragingen en spoorwijzigingen. Gebruik voor overstappen, looproutes, tarieven en storingsberichten een reisplanner of de app van de vervoerder. De dienst is gratis en werkt zonder account."
+          }
+        }
+      }
+    }
+  }
+}
