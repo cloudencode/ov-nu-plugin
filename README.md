@@ -41,7 +41,7 @@ Tool output is in Dutch. The service is free and rate limited per IP address.
 
 ## Using it without the plugin
 
-In Claude on the web, desktop or mobile, add ov-nu.nl from the [connector directory](https://claude.ai/plugins/id/plugin_01P2nLrFtfxktMyT6rH2pZY4?via=directory), or go to Settings → Connectors and search for `ov-nu`. This gives you the same tools, without the `live-ov` skill.
+In Claude on the web, desktop or mobile, go to Settings → Connectors, choose to add a custom connector and enter `https://ov-nu.nl/api/mcp` as the URL. This gives you the same tools, without the `live-ov` skill.
 
 In Claude Code, one command connects the server directly:
 
