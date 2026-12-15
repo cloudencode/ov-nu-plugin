@@ -21,7 +21,7 @@ De antwoorden op vragen 1–5 zijn bruikbaar als demonstratie. De antwoorden op 
 
 ### Video voor ov-nu.nl
 
-De volledige opname is zonder knippen omgezet naar H.264 in MP4 met de index vooraan. De kopie in `webapp/public/ov-nu-demo-volledig.mp4` is lokaal voorbereid. Controleer de definitieve inhoud vóór een deployment van de webapp. Het beoogde adres `https://ov-nu.nl/ov-nu-demo-volledig.mp4` gaf bij controle HTTP 404. Na publicatie moet de opname zonder login afspelen. Voeg pas na die controle de link toe aan het manifest en bouw de ZIP opnieuw. De video zelf blijft buiten de ZIP.
+De [volledige demo](https://ov-nu.nl/ov-nu-demo-volledig.mp4) speelt zonder login af. De server leverde het volledige bestand als `video/mp4` met HTTP 200 en het gevraagde bytebereik met HTTP 206. De online MP4 is byte voor byte gelijk aan de lokaal beoordeelde opname en is volledig gedecodeerd zonder fouten. De geverifieerde URL staat in `extensions["com.openai"].review.demo_recording_url`. Het videobestand zelf blijft buiten de ZIP.
 
 ## Instructies voor een nieuwe controle
 
@@ -63,4 +63,8 @@ python -m zipfile -l ../ov-nu-review.zip
 
 Controleer de inhoud en de video-URL voor de upload. Het commando gebruikt één toegestane bovenliggende map. De reeds voorbereide ZIP heeft de bestanden direct in de hoofdmap. Neem de lokale marktplaats, de opnamehulp en dit rapport niet mee.
 
-Na het voorbereiden van de video volgen de [platformcontroles](https://developers.openai.com/plugins/deploy/submission). Controleer de geverifieerde uitgever, de geïmporteerde metadata en de beperking tot NL. De [verificatieroute](https://ov-nu.nl/.well-known/openai-apps-challenge) gaf HTTP 404. Wanneer het portaal deze URL aanwijst, stel je op de server `OPENAI_APPS_CHALLENGE` in op de exacte portalwaarde en herstart je de webapp. De bestaande route geeft de tekst dan terug. Bewaar deze waarde buiten de ZIP. Verifieer het domein, verbind de server zonder authenticatie en doorloop de tests, scans en verklaringen voor de opgeslagen versie. Er is niets geüpload of ingediend.
+Na het uploaden van de ZIP als concept volgen de [platformcontroles](https://developers.openai.com/plugins/deploy/submission). Controleer de geverifieerde uitgever, de geïmporteerde metadata en de beperking tot NL. Open **MCPs → ov-nu → Connect**. Controleer `https://ov-nu.nl/api/mcp` en kies geen authenticatie.
+
+De [verificatieroute](https://ov-nu.nl/.well-known/openai-apps-challenge) gaf bij controle HTTP 404. Als het portaal dit adres aanwijst, zet dan de exacte verificatiecode als `OPENAI_APPS_CHALLENGE` in de `.env` van de productieapp. Herstart het proces op de server met `pm2 restart ov-nu --update-env`. Controleer of de URL uitsluitend de code teruggeeft als platte tekst met HTTP 200. Rond de domeinverificatie af in het portaal. Bewaar de code buiten de repo en de ZIP.
+
+Verbind de server en doorloop de tests, scans en verklaringen voor de opgeslagen versie. Deze voorbereiding heeft geen ZIP naar OpenAI geüpload of ingediend.

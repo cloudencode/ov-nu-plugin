@@ -42,6 +42,7 @@
         "composerIcon": "./assets/icon.png"
       },
       "review": {
+        "demo_recording_url": "https://ov-nu.nl/ov-nu-demo-volledig.mp4",
         "commerce": false,
         "commerce_description": "The service is free. There are no purchases, ticket sales or payments.",
         "test_cases": {
